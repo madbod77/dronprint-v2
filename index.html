@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DRONPRINT — 3D-друк деталей для FPV та БПЛА</title>
+<meta name="description" content="Друкуємо карбон-композитні деталі для FPV-дронів і БПЛА: рами, кріплення, корпуси, скидачі. PETG-CF / Nylon-CF / TPU. Від файлу до бойової деталі — за ніч." />
+<meta name="theme-color" content="#0A0C08" />
+<meta property="og:title" content="DRONPRINT — надруковано за ніч, готове до бою" />
+<meta property="og:description" content="Defense-tech 3D-друк деталей для FPV/БПЛА. Інженерна точність × бойова готовність." />
+<meta property="og:image" content="assets/img/hero-poster.jpg" />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="assets/img/hero-poster.jpg" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- ░░ LOADER (brand ring %) — урок: брендований лоадер для важкого медіа ░░ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__ring">
+    <svg viewBox="0 0 120 120" width="120" height="120">
+      <circle class="loader__track" cx="60" cy="60" r="54" />
+      <circle class="loader__bar" id="loaderBar" cx="60" cy="60" r="54" />
+    </svg>
+    <span class="loader__pct" id="loaderPct">0%</span>
+  </div>
+  <span class="loader__brand">DRONPRINT</span>
+</div>
+
+<!-- ░░ HEADER ░░ -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__logo" aria-label="DRONPRINT">
+    <span class="nav__logo-mark"></span>DRON<b>PRINT</b>
+  </a>
+  <nav class="nav__links" aria-label="Головна навігація">
+    <a href="#catalog" data-ua="Каталог" data-en="Catalog">Каталог</a>
+    <a href="#materials" data-ua="Матеріали" data-en="Materials">Матеріали</a>
+    <a href="#proof" data-ua="Виробництво" data-en="Production">Виробництво</a>
+    <a href="#order" data-ua="Замовити" data-en="Order">Замовити</a>
+  </nav>
+  <div class="nav__right">
+    <button class="lang" id="langToggle" type="button" aria-label="Switch language">
+      <span class="lang__on">UA</span><span class="lang__off">EN</span>
+    </button>
+    <a href="#order" class="btn btn--accent btn--sm" data-ua="Розрахувати друк" data-en="Get a quote">Розрахувати друк</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ░░ 1 · HERO — fullscreen video + overlay + two-tone H1 ░░ -->
+  <section class="hero" id="hero">
+    <video class="hero__video" id="heroVideo" autoplay muted loop playsinline
+           poster="assets/img/hero-poster.jpg" preload="auto">
+      <source src="assets/video/print.mp4" type="video/mp4" />
+    </video>
+    <div class="hero__overlay"></div>
+    <div class="hero__grain" aria-hidden="true"></div>
+
+    <div class="hero__inner">
+      <span class="eyebrow" data-ua="// Defense-tech 3D-друк · Україна" data-en="// Defense-tech 3D printing · Ukraine">// Defense-tech 3D-друк · Україна</span>
+      <h1 class="hero__title">
+        <span class="line" data-ua="Надруковано за ніч." data-en="Printed overnight.">Надруковано за ніч.</span>
+        <span class="line line--accent" data-ua="Готове до бою." data-en="Ready for the fight.">Готове до бою.</span>
+      </h1>
+      <p class="hero__sub" data-ua="Карбон-композитні деталі для FPV-дронів і БПЛА: рами, кріплення, корпуси, скидачі. Інженерна точність — без тижнів очікування."
+         data-en="Carbon-composite parts for FPV drones and UAVs: frames, mounts, cases, payload releases. Engineering precision — without weeks of waiting.">
+        Карбон-композитні деталі для FPV-дронів і БПЛА: рами, кріплення, корпуси, скидачі. Інженерна точність — без тижнів очікування.</p>
+
+      <div class="hero__cta">
+        <a href="#order" class="btn btn--accent" data-ua="Розрахувати друк" data-en="Get a quote">Розрахувати друк</a>
+        <a href="#catalog" class="btn btn--ghost" data-ua="Дивитись каталог" data-en="See the catalog">Дивитись каталог</a>
+      </div>
+
+      <ul class="hero__specs" aria-label="Ключові параметри">
+        <li><b>PETG-CF</b><span data-ua="карбон-композит" data-en="carbon composite">карбон-композит</span></li>
+        <li><b>~6 год</b><span data-ua="рама під ключ" data-en="frame, turnkey">рама під ключ</span></li>
+        <li><b>±0.1 мм</b><span data-ua="повторюваність" data-en="repeatability">повторюваність</span></li>
+      </ul>
+    </div>
+    <a href="#pain" class="hero__scroll" aria-label="Гортати вниз"><span></span></a>
+  </section>
+
+  <!-- ░░ 2 · PAIN ░░ -->
+  <section class="pain section" id="pain">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-num">01</span>
+        <h2 data-ua="Стокова деталь підводить там, де ціна — місія" data-en="Off-the-shelf parts fail where the mission is the price">Стокова деталь підводить там, де ціна — місія</h2>
+      </header>
+      <div class="pain__grid">
+        <article class="card reveal">
+          <span class="card__ico" aria-hidden="true">✕</span>
+          <h3 data-ua="Краш через злам" data-en="Crash on impact">Краш через злам</h3>
+          <p data-ua="Дешевий пластик тріскається від вібрації та удару. Дрон падає разом із корисним навантаженням."
+             data-en="Cheap plastic cracks under vibration and impact. The drone goes down with its payload.">Дешевий пластик тріскається від вібрації та удару. Дрон падає разом із корисним навантаженням.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__ico" aria-hidden="true">⚖</span>
+          <h3 data-ua="Зайва вага" data-en="Dead weight">Зайва вага</h3>
+          <p data-ua="Універсальні кріплення важать більше, ніж треба. Менше часу в повітрі, менший радіус."
+             data-en="Generic mounts weigh more than needed. Less flight time, shorter range.">Універсальні кріплення важать більше, ніж треба. Менше часу в повітрі, менший радіус.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__ico" aria-hidden="true">⌛</span>
+          <h3 data-ua="Строки тижнями" data-en="Weeks of waiting">Строки тижнями</h3>
+          <p data-ua="Замовлення з-за кордону йде тижні. На фронті потрібна деталь під конкретну задачу — вже."
+             data-en="Overseas orders take weeks. The front needs a part for a specific task — now.">Замовлення з-за кордону йде тижні. На фронті потрібна деталь під конкретну задачу — вже.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ 3 · PROCESS ░░ -->
+  <section class="process section" id="process">
+    <div class="wrap">
+      <header class="sec-head reveal">
+        <span class="sec-num">02</span>
+        <h2 data-ua="Від файлу до бойової деталі — три кроки" data-en="From file to combat-ready part — three steps">Від файлу до бойової деталі — три кроки</h2>
+      </header>
+      <ol class="process__list">
+        <li class="step reveal">
+          <span class="step__n">01</span>
+          <span class="chip" data-ua="МОДЕЛЬ" data-en="MODEL">МОДЕЛЬ</span>
+          <h3 data-ua="Модель під задачу" data-en="Task-fit model">Модель під задачу</h3>
+          <p data-ua="Беремо твоє креслення, STL або фото зразка. Підганяємо геометрію під вагу й навантаження."
+             data-en="We take your drawing, STL or a photo of the sample. We tune geometry to weight and load.">Беремо твоє креслення, STL або фото зразка. Підганяємо геометрію під вагу й навантаження.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__n">02</span>
+          <span class="chip" data-ua="ДРУК" data-en="PRINT">ДРУК</span>
+          <h3 data-ua="Друк у карбоні" data-en="Carbon print">Друк у карбоні</h3>
+          <p data-ua="PETG-CF, Nylon-CF чи TPU — обираємо матеріал під міцність і вагу. Партія друкується за ніч."
+             data-en="PETG-CF, Nylon-CF or TPU — material chosen for strength and weight. A batch prints overnight.">PETG-CF, Nylon-CF чи TPU — обираємо матеріал під міцність і вагу. Партія друкується за ніч.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step__n">03</span>
+          <span class="chip" data-ua="ПОЛІТ" data-en="FLIGHT">ПОЛІТ</span>
+          <h3 data-ua="Готове до польоту" data-en="Flight-ready">Готове до польоту</h3>
+          <p data-ua="Деталь зачищена, перевірена на розмір і вагу. Забираєш або відправляємо — і вона в небі."
+             data-en="The part is cleaned, checked for size and weight. Pick it up or we ship — and it's airborne.">Деталь зачищена, перевірена на розмір і вагу. Забираєш або відправляємо — і вона в небі.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ░░ 4 · CATALOG — fullscreen slider w/ 01..05 counter ░░ -->
+  <section class="catalog" id="catalog">
+    <div class="catalog__head">
+      <span class="sec-num">03</span>
+      <h2 data-ua="Що друкуємо" data-en="What we print">Що друкуємо</h2>
+    </div>
+
+    <div class="slider" id="slider">
+      <div class="slider__track" id="sliderTrack">
+
+        <article class="slide is-active">
+          <div class="slide__bg" style="background-image:url('assets/img/case-hero.jpg')"></div>
+          <div class="slide__body">
+            <span class="slide__tag" data-ua="Рама" data-en="Frame">Рама</span>
+            <h3 data-ua="Рама FPV 5&quot;" data-en="FPV 5&quot; frame">Рама FPV 5"</h3>
+            <p data-ua="Несуча карбон-композитна рама. Тримає удар, гасить вібрацію, легша за сток."
+               data-en="Load-bearing carbon-composite frame. Takes impact, damps vibration, lighter than stock.">Несуча карбон-композитна рама. Тримає удар, гасить вібрацію, легша за сток.</p>
+            <ul class="slide__specs">
+              <li>PETG-CF</li><li>38 g</li><li>~6 год</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="slide__bg" style="background-image:url('assets/img/case-mount.jpg')"></div>
+          <div class="slide__body">
+            <span class="slide__tag" data-ua="Кріплення" data-en="Mount">Кріплення</span>
+            <h3 data-ua="Кріплення камери" data-en="Camera mount">Кріплення камери</h3>
+            <p data-ua="Під RunCam / GoPro / екшн-камеру. Гнучкий TPU гасить вібрацію — чистіше відео."
+               data-en="For RunCam / GoPro / action cam. Flexible TPU damps vibration — cleaner footage.">Під RunCam / GoPro / екшн-камеру. Гнучкий TPU гасить вібрацію — чистіше відео.</p>
+            <ul class="slide__specs">
+              <li>TPU 95A</li><li>9 g</li><li>~1.5 год</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="slide__bg" style="background-image:url('assets/img/case-case.jpg')"></div>
+          <div class="slide__body">
+            <span class="slide__tag" data-ua="Корпус" data-en="Case">Корпус</span>
+            <h3 data-ua="Захисний корпус електроніки" data-en="Electronics case">Захисний корпус електроніки</h3>
+            <p data-ua="Бокс під плату, приймач чи акумулятор. Захист від пилу, бруду й удару в полі."
+               data-en="Enclosure for a board, receiver or battery. Protection from dust, dirt and field impact.">Бокс під плату, приймач чи акумулятор. Захист від пилу, бруду й удару в полі.</p>
+            <ul class="slide__specs">
+              <li>PETG-CF</li><li>24 g</li><li>IP54</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="slide__bg" style="background-image:url('assets/img/case-batch.jpg')"></div>
+          <div class="slide__body">
+            <span class="slide__tag" data-ua="Серія" data-en="Batch">Серія</span>
+            <h3 data-ua="Серійна партія" data-en="Batch production">Серійна партія</h3>
+            <p data-ua="Десятки однакових деталей за ніч. Повторюваність ±0.1 мм — кожна як перша."
+               data-en="Dozens of identical parts overnight. ±0.1 mm repeatability — each like the first.">Десятки однакових деталей за ніч. Повторюваність ±0.1 мм — кожна як перша.</p>
+            <ul class="slide__specs">
+              <li>Nylon-CF</li><li>×36</li><li data-ua="1 ніч" data-en="1 night">1 ніч</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="slide__bg" style="background-image:url('assets/img/case-drop.jpg')"></div>
+          <div class="slide__body">
+            <span class="slide__tag" data-ua="Механізм" data-en="Mechanism">Механізм</span>
+            <h3 data-ua="Скидальний механізм" data-en="Payload release">Скидальний механізм</h3>
+            <p data-ua="Вузол скидання під сервопривід. Жорсткий каркас + гнучкий захоплювач — чітке спрацювання."
+               data-en="Servo-driven release unit. Rigid frame + flexible grip — clean actuation.">Вузол скидання під сервопривід. Жорсткий каркас + гнучкий захоплювач — чітке спрацювання.</p>
+            <ul class="slide__specs">
+              <li>PETG-CF + TPU</li><li>14 g</li><li data-ua="серво" data-en="servo">серво</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+
+      <button class="slider__arrow slider__arrow--prev" id="slidePrev" type="button" aria-label="Попередня деталь">‹</button>
+      <button class="slider__arrow slider__arrow--next" id="slideNext" type="button" aria-label="Наступна деталь">›</button>
+
+      <div class="slider__counter" aria-hidden="true">
+        <span id="slideCur">01</span><span class="slider__counter-sep">/</span><span id="slideTotal">05</span>
+      </div>
+      <div class="slider__dots" id="slideDots" role="tablist" aria-label="Деталі"></div>
+    </div>
+  </section>
+
+  <!-- ░░ 5 · MATERIALS — mono spec table + spotlight ░░ -->
+  <section class="materials section" id="materials">
+    <div class="wrap materials__grid">
+      <div class="materials__copy reveal">
+        <header class="sec-head">
+          <span class="sec-num">04</span>
+          <h2 data-ua="Матеріали під задачу, не «що було»" data-en="Materials matched to the task, not whatever's around">Матеріали під задачу, не «що було»</h2>
+        </header>
+        <p class="lead" data-ua="Кожна деталь — це вибір між жорсткістю, вагою, гнучкістю й температурою. Ось із чим працюємо."
+           data-en="Every part is a trade-off between rigidity, weight, flexibility and temperature. Here's what we run.">Кожна деталь — це вибір між жорсткістю, вагою, гнучкістю й температурою. Ось із чим працюємо.</p>
+
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th data-ua="Матеріал" data-en="Material">Матеріал</th>
+              <th data-ua="Призначення" data-en="Use">Призначення</th>
+              <th data-ua="Робоча t°" data-en="Working t°">Робоча t°</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PETG-CF</td>
+              <td data-ua="рами, корпуси" data-en="frames, cases">рами, корпуси</td>
+              <td>−20…+80°</td>
+            </tr>
+            <tr>
+              <td>Nylon-CF</td>
+              <td data-ua="навантажені вузли" data-en="load-bearing">навантажені вузли</td>
+              <td>−40…+120°</td>
+            </tr>
+            <tr>
+              <td>TPU 95A</td>
+              <td data-ua="демпфери, захват" data-en="dampers, grips">демпфери, захват</td>
+              <td>−30…+80°</td>
+            </tr>
+            <tr>
+              <td>ASA</td>
+              <td data-ua="зовнішні деталі" data-en="exterior parts">зовнішні деталі</td>
+              <td data-ua="UV-стійка" data-en="UV-stable">UV-стійка</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="materials__shot reveal">
+        <img src="assets/img/part-spotlight.jpg" alt="Карбонова деталь дрона на 3D-принтері під зеленим підсвітленням" loading="lazy" />
+        <figcaption class="mono" data-ua="PETG-CF · друк у процесі · 0.2 мм шар" data-en="PETG-CF · printing · 0.2 mm layer">PETG-CF · друк у процесі · 0.2 мм шар</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ░░ 6 · PROOF — scale band + case grid + count-up ░░ -->
+  <section class="proof" id="proof">
+    <div class="proof__band">
+      <div class="proof__band-bg" style="background-image:url('assets/img/scale-farm.jpg')"></div>
+      <div class="proof__band-overlay"></div>
+      <div class="wrap proof__band-inner reveal">
+        <span class="eyebrow" data-ua="// Прінт-ферма · виробництво" data-en="// Print farm · production">// Прінт-ферма · виробництво</span>
+        <h2 data-ua="Десятки принтерів. Один потік на фронт." data-en="Dozens of printers. One pipeline to the front.">Десятки принтерів. Один потік на фронт.</h2>
+        <ul class="stats">
+          <li><b class="count" data-to="24">0</b><span data-ua="принтерів у роботі" data-en="printers running">принтерів у роботі</span></li>
+          <li><b><span class="count" data-to="36">0</span>+</b><span data-ua="деталей за зміну" data-en="parts per shift">деталей за зміну</span></li>
+          <li><b class="count" data-to="100" data-suffix="%">0</b><span data-ua="контроль розміру" data-en="size control">контроль розміру</span></li>
+          <li><b>24/7</b><span data-ua="ферма під завантаженням" data-en="farm under load">ферма під завантаженням</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <header class="sec-head reveal" style="margin-top:clamp(48px,7vw,96px)">
+        <span class="sec-num">05</span>
+        <h2 data-ua="Деталі, що вже літають" data-en="Parts already flying">Деталі, що вже літають</h2>
+      </header>
+      <div class="proof__grid">
+        <figure class="proof__item proof__item--lg reveal">
+          <img src="assets/img/case-hero.jpg" alt="Карбонова рама FPV-дрона з зеленими акцентами" loading="lazy" />
+          <figcaption data-ua="Рама FPV 5&quot; · PETG-CF" data-en="FPV 5&quot; frame · PETG-CF">Рама FPV 5" · PETG-CF</figcaption>
+        </figure>
+        <figure class="proof__item reveal">
+          <img src="assets/img/case-mount.jpg" alt="Надруковане кріплення камери на рамі дрона" loading="lazy" />
+          <figcaption data-ua="Кріплення камери · TPU" data-en="Camera mount · TPU">Кріплення камери · TPU</figcaption>
+        </figure>
+        <figure class="proof__item reveal">
+          <img src="assets/img/case-drop.jpg" alt="Скидальний механізм на рамі дрона" loading="lazy" />
+          <figcaption data-ua="Скидач · сервопривід" data-en="Release · servo">Скидач · сервопривід</figcaption>
+        </figure>
+        <figure class="proof__item reveal">
+          <img src="assets/img/case-batch.jpg" alt="Серійна партія надрукованих деталей на столі" loading="lazy" />
+          <figcaption data-ua="Партія ×36 · за ніч" data-en="Batch ×36 · overnight">Партія ×36 · за ніч</figcaption>
+        </figure>
+        <figure class="proof__item reveal">
+          <img src="assets/img/case-case.jpg" alt="Захисний надрукований корпус електроніки" loading="lazy" />
+          <figcaption data-ua="Корпус електроніки · PETG-CF" data-en="Electronics case · PETG-CF">Корпус електроніки · PETG-CF</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ 7 · ORDER → Telegram ░░ -->
+  <section class="order section" id="order">
+    <div class="wrap order__grid">
+      <div class="order__copy reveal">
+        <span class="sec-num">06</span>
+        <h2 data-ua="Розрахуємо твою деталь" data-en="Let's quote your part">Розрахуємо твою деталь</h2>
+        <p class="lead" data-ua="Опиши, що треба надрукувати — повернемось із ціною та строком. Креслення, STL чи фото зразка прискорять прорахунок."
+           data-en="Tell us what to print — we'll come back with price and lead time. A drawing, STL or sample photo speeds up the quote.">Опиши, що треба надрукувати — повернемось із ціною та строком. Креслення, STL чи фото зразка прискорять прорахунок.</p>
+        <ul class="reassure">
+          <li><span class="dot"></span><span data-ua="Відповідь за 15 хв у робочий час" data-en="Reply within 15 min in working hours">Відповідь за 15 хв у робочий час</span></li>
+          <li><span class="dot"></span><span data-ua="Без передоплати за прорахунок" data-en="No prepayment for a quote">Без передоплати за прорахунок</span></li>
+          <li><span class="dot"></span><span data-ua="Зразок на міцність — за домовленістю" data-en="Strength sample — on request">Зразок на міцність — за домовленістю</span></li>
+        </ul>
+      </div>
+
+      <form class="order__form reveal" id="orderForm" novalidate>
+        <div class="field">
+          <label for="name" data-ua="Ім'я / позивний" data-en="Name / callsign">Ім'я / позивний</label>
+          <input id="name" name="name" type="text" required autocomplete="name"
+                 data-ua-ph="Як до тебе звертатись" data-en-ph="How to address you" placeholder="Як до тебе звертатись" />
+        </div>
+        <div class="field">
+          <label for="contact" data-ua="Контакт (Telegram / телефон)" data-en="Contact (Telegram / phone)">Контакт (Telegram / телефон)</label>
+          <input id="contact" name="contact" type="text" required
+                 data-ua-ph="@username або +380…" data-en-ph="@username or +380…" placeholder="@username або +380…" />
+        </div>
+        <div class="field">
+          <label for="part" data-ua="Що друкуємо" data-en="What to print">Що друкуємо</label>
+          <select id="part" name="part">
+            <option value="Рама FPV" data-ua="Рама FPV" data-en="FPV frame">Рама FPV</option>
+            <option value="Кріплення камери" data-ua="Кріплення камери" data-en="Camera mount">Кріплення камери</option>
+            <option value="Корпус електроніки" data-ua="Корпус електроніки" data-en="Electronics case">Корпус електроніки</option>
+            <option value="Скидальний механізм" data-ua="Скидальний механізм" data-en="Payload release">Скидальний механізм</option>
+            <option value="Серійна партія" data-ua="Серійна партія" data-en="Batch run">Серійна партія</option>
+            <option value="Інше / своє креслення" data-ua="Інше / своє креслення" data-en="Other / my drawing">Інше / своє креслення</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="brief" data-ua="Деталі задачі" data-en="Task details">Деталі задачі</label>
+          <textarea id="brief" name="brief" rows="3"
+                    data-ua-ph="Розмір, кількість, матеріал, строк…" data-en-ph="Size, quantity, material, deadline…" placeholder="Розмір, кількість, матеріал, строк…"></textarea>
+        </div>
+        <button type="submit" class="btn btn--accent btn--full" data-ua="Надіслати в Telegram" data-en="Send to Telegram">Надіслати в Telegram</button>
+        <p class="order__note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ░░ FOOTER as second header ░░ -->
+<footer class="foot" id="contact">
+  <div class="wrap foot__grid">
+    <div class="foot__brand">
+      <a href="#top" class="nav__logo"><span class="nav__logo-mark"></span>DRON<b>PRINT</b></a>
+      <p data-ua="3D-друк деталей для FPV-дронів і БПЛА. Надруковано за ніч — готове до бою."
+         data-en="3D printing of parts for FPV drones and UAVs. Printed overnight — ready for the fight.">3D-друк деталей для FPV-дронів і БПЛА. Надруковано за ніч — готове до бою.</p>
+    </div>
+    <div class="foot__col">
+      <span class="foot__h" data-ua="Зв'язок" data-en="Contact">Зв'язок</span>
+      <a href="https://t.me/dronprint" target="_blank" rel="noopener">Telegram · @dronprint</a>
+      <a href="tel:+380000000000">+380 00 000 00 00</a>
+    </div>
+    <div class="foot__col">
+      <span class="foot__h" data-ua="Навігація" data-en="Navigation">Навігація</span>
+      <a href="#catalog" data-ua="Каталог" data-en="Catalog">Каталог</a>
+      <a href="#materials" data-ua="Матеріали" data-en="Materials">Матеріали</a>
+      <a href="#order" data-ua="Замовити" data-en="Order">Замовити</a>
+    </div>
+    <div class="foot__cta">
+      <a href="#order" class="btn btn--accent" data-ua="Розрахувати друк" data-en="Get a quote">Розрахувати друк</a>
+    </div>
+  </div>
+  <div class="wrap foot__bottom">
+    <span>© <span id="year"></span> DRONPRINT</span>
+    <span class="mono" data-ua="Зроблено в Україні 🇺🇦" data-en="Made in Ukraine 🇺🇦">Зроблено в Україні 🇺🇦</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
